@@ -1,0 +1,121 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #333;
+}
+header {
+  background: rgba(255,255,255,0.9);
+  text-align: center;
+  padding: 30px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  color: #222;
+}
+header p {
+  margin: 5px 0;
+  font-size: 1.2rem;
+  color: #444;
+}
+.filter-btns {
+  text-align: center;
+  margin: 25px 0;
+}
+.filter-btns button {
+  margin: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  background: #222;
+  color: #fff;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+.filter-btns button:hover {
+  background: #764ba2;
+}
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 0 20px 40px;
+}
+.project {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.3s;
+}
+.project:hover {
+  transform: translateY(-8px);
+}
+.project img {
+  width: 100%;
+  border-radius: 12px;
+}
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 75%;
+  max-width: 900px;
+  position: relative;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+  animation: zoomIn 0.3s ease-in-out;
+}
+@keyframes zoomIn {
+  from {transform: scale(0.8); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+.slider img {
+  width: 100%;
+  border-radius: 12px;
+}
+.slider {
+  position: relative;
+  margin-top: 15px;
+}
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 10px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.prev:hover, .next:hover {
+  background: #764ba2;
+}
+.prev { left: 10px; }
+.next { right: 10px; }

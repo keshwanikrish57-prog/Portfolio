@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Krishna Keshwani - Portfolio Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Krishna Keshwani </h1>
+    <p>Enrollment No: 240905050055</p>
+    <p>B.Tech CSE - 2nd Year</p>
+    <p>Interactive Portfolio Showcase</p>
+  </header>
+
+  <div class="filter-btns">
+    <button onclick="filterProjects('all')">All</button>
+    <button onclick="filterProjects('web')">Web Design</button>
+    <button onclick="filterProjects('app')">App Development</button>
+    <button onclick="filterProjects('uiux')">UI/UX</button>
+  </div>
+
+  <div class="portfolio">
+    <div class="project" data-category="web" onclick="openModal(0)">
+      <img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.geeksforgeeks.org%2Fweb-templates%2Fweb-design-projects%2F&psig=AOvVaw2JaPmzJ8Wk9yiYR0JN3slC&ust=1756651785586000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCNiKnYDkso8DFQAAAAAdAAAAABAL" alt="Project 1">
+      <h3>Web Project 1</h3>
+    </div>
+    <div class="project" data-category="app" onclick="openModal(1)">
+      <img src="https://via.placeholder.com/280x160?text=App+Dev+2" alt="Project 2">
+      <h3>App Project 2</h3>
+    </div>
+    <div class="project" data-category="uiux" onclick="openModal(2)">
+      <img src="https://via.placeholder.com/280x160?text=UIUX+Design+3" alt="Project 3">
+      <h3>UI/UX Project 3</h3>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title"></h2>
+      <div class="slider">
+        <span class="prev" onclick="changeSlide(-1)">&#10094;</span>
+        <img id="modal-img" src="" alt="project">
+        <span class="next" onclick="changeSlide(1)">&#10095;</span>
+      </div>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+<script>
+  const projects = [
+    {
+      title: "Web Project 1",
+      images: ["https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.geeksforgeeks.org%2Fweb-templates%2Fweb-design-projects%2F&psig=AOvVaw2JaPmzJ8Wk9yiYR0JN3slC&ust=1756651785586000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCNiKnYDkso8DFQAAAAAdAAAAABAL"],
+      desc: "A responsive web design project with elegant UI elements."
+    },
+    {
+      title: "App Project 2",
+      images: ["https://via.placeholder.com/800x450?text=App+Project+2A", "https://via.placeholder.com/800x450?text=App+Project+2B"],
+      desc: "Mobile application design with interactive features."
+    },
+    {
+      title: "UI/UX Project 3",
+      images: ["https://via.placeholder.com/800x450?text=UIUX+Project+3A", "https://via.placeholder.com/800x450?text=UIUX+Project+3B"],
+      desc: "A creative UI/UX case study with user-friendly components."
+    }
+  ];
+
+  let currentProject = 0;
+  let currentSlide = 0;
+
+  function openModal(index) {
+    currentProject = index;
+    currentSlide = 0;
+    document.getElementById("modal").style.display = "flex";
+    updateModal();
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  function updateModal() {
+    document.getElementById("modal-title").innerText = projects[currentProject].title;
+    document.getElementById("modal-img").src = projects[currentProject].images[currentSlide];
+    document.getElementById("modal-desc").innerText = projects[currentProject].desc;
+  }
+
+  function changeSlide(n) {
+    currentSlide = (currentSlide + n + projects[currentProject].images.length) % projects[currentProject].images.length;
+    updateModal();
+  }
+
+  function filterProjects(category) {
+    const projects = document.querySelectorAll('.project');
+    projects.forEach(p => {
+      if (category === 'all' || p.dataset.category === category) {
+        p.style.display = 'block';
+      } else {
+        p.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
